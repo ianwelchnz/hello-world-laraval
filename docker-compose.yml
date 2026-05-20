@@ -1,0 +1,25 @@
+services:
+    app:
+        build: .
+        user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+        working_dir: /var/www/html
+        command: php artisan serve --host=0.0.0.0 --port=8080
+        ports:
+            - '8000:8080'
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - app
+
+    flask:
+        build: ./flask
+        ports:
+            - '5001:5000'
+        volumes:
+            - './flask:/app'
+        networks:
+            - app
+
+networks:
+    app:
+        driver: bridge
